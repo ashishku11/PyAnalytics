@@ -1,3 +1,4 @@
+
 import db
 
 
@@ -40,7 +41,7 @@ class ExpenseTracker:
             )
 
     def show_summary(self, month=None):
-        totals = self.get_category_totals(month)
+        rows = self.get_category_totals(month)
 
         if month:
             print(f"\nExpense Summary for {month}")
@@ -49,9 +50,14 @@ class ExpenseTracker:
 
         print("-" * 40)
 
-        if not totals:
+        if not rows:
             print("No expenses found.")
             return
+
+        totals = {
+            row["category"]: row["total"]
+            for row in rows
+        }
 
         for category, amount in totals.items():
             print(f"{category:<20} ₹{amount:.2f}")
