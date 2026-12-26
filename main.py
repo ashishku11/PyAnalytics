@@ -1,109 +1,95 @@
-
-import csv
-import pprint
+from tracker import ExpenseTracker
 
 
-# Step 1: Load expenses from CSV
-def load_expenses(path):
-    expenses = []
-
-    with open(path, "r", newline="") as file:
-        reader = csv.DictReader(file)
-
-        for row in reader:
-            row["amount"] = float(row["amount"])
-            expenses.append(row)
-
-    return expenses
+CSV_PATH = "data/expenses.csv"
 
 
-# Step 2: Calculate total expenses
-def total_spent(expenses):
-    total = 0
-
-    for expense in expenses:
-        total += expense["amount"]
-
-    return total
-
-
-# Step 3: Calculate category-wise expenses
-def totals_by_category(expenses):
-    totals = {}
-
-    for expense in expenses:
-        category = expense["category"]
-        amount = expense["amount"]
-
-        totals[category] = totals.get(category, 0) + amount
-
-    return totals
-
-
-# Step 4: Find the biggest expense
-def biggest_expense(expenses):
-    highest = expenses[0]
-
-    for expense in expenses:
-        if expense["amount"] > highest["amount"]:
-            highest = expense
-
-    return highest
-
-
-# Step 5: Display all expenses
-def show_all(expenses):
-    print("\n--- All Expenses ---")
-
-    for expense in expenses:
-        print(
-            f"{expense['date']:<12}"
-            f"{expense['category']:<15}"
-            f"{expense['description']:<25}"
-            f"₹{expense['amount']:>10.2f}"
-        )
-
-
-# Step 6: Main menu
 def main():
-    data = load_expenses("data/expenses.csv")
+
+    tracker = ExpenseTracker(CSV_PATH)
 
     while True:
-        print("\n====== PyAnalytics Expense Tracker ======")
+
+        print("\n========== EXPENSE TRACKER ==========")
         print("1. Show all expenses")
         print("2. Total expenses")
         print("3. Totals by category")
         print("4. Biggest expense")
-        print("5. Quit")
+        print("5. Add expense")
+        print("6. Search expense")
+        print("7. Export report")
+        print("8. Quit")
 
-        choice = input("\nEnter your choice: ")
+        choice = input("\nEnter your choice: ").strip()
 
         if choice == "1":
-            show_all(data)
+            tracker.show_all()
 
         elif choice == "2":
-            print("\nTotal Expenses: ₹", total_spent(data))
+            print(f"\nTotal Expenses: ₹{tracker.total_spent():.2f}")
 
         elif choice == "3":
-            category_totals = totals_by_category(data)
+            totals = tracker.totals_by_category()
 
-            print("\n--- Expenses by Category ---")
+            print("\nCategory-wise Expenses")
+            print("-" * 35)
 
-            for category, amount in category_totals.items():
-                print(f"{category:<15} ₹{amount:>10.2f}")
+            for category, amount in totals.items():
+                print(f"{category:<20} ₹{amount:.2f}")
 
         elif choice == "4":
-            biggest = biggest_expense(data)
+            biggest = tracker.biggest_expense()
 
-            print("\n--- Biggest Expense ---")
-            pprint.pprint(biggest)
+            if biggest:
+                print("\nBiggest Expense:")
+                print(biggest)
+            else:
+                print("No expenses found.")
 
         elif choice == "5":
-            print("\nThank you for using PyAnalytics!")
+            print("\nEnter Expense Details")
+
+            date = input("Date (YYYY-MM-DD): ")
+            category = input("Category: ")
+            description = input("Description: ")
+            amount = input("Amount: ")
+
+            try:
+                amount = float(amount)
+
+                tracker.add_expense(
+                    date,
+                    category,
+                    description,
+                    amount
+                )
+
+            except ValueError:
+                print("Invalid amount. Please enter a number.")
+
+        elif choice == "6":
+            keyword = input("Enter description keyword: ")
+
+            results = tracker.search_expenses(keyword)
+
+            if results:
+                print("\nSearch Results")
+                print("-" * 75)
+
+                for expense in results:
+                    print(expense)
+            else:
+                print("No matching expenses found.")
+
+        elif choice == "7":
+            tracker.export_report()
+
+        elif choice == "8":
+            print("Thank you for using Expense Tracker!")
             break
 
         else:
-            print("\nInvalid choice. Please try again.")
+            print("Invalid choice. Please try again.")
 
 
 if __name__ == "__main__":
