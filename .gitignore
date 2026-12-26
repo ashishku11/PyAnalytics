@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+expenses.db
+main_week1_backup.py

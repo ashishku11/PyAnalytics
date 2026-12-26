@@ -1,52 +1,70 @@
+import argparse
+import sqlite3
+
 from tracker import ExpenseTracker
-
-
-CSV_PATH = "data/expenses.csv"
 
 
 def main():
 
-    tracker = ExpenseTracker(CSV_PATH)
+    parser = argparse.ArgumentParser(
+        description="PyAnalytics Expense Tracker"
+    )
 
-    while True:
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
 
-        print("\n========== EXPENSE TRACKER ==========")
-        print("1. Show all expenses")
-        print("2. Total expenses")
-        print("3. Totals by category")
-        print("4. Biggest expense")
-        print("5. Add expense")
-        print("6. Search expense")
-        print("7. Export report")
-        print("8. Quit")
+    # Import command
+    import_parser = subparsers.add_parser(
+        "import",
+        help="Import expenses from a CSV file"
+    )
 
-        choice = input("\nEnter your choice: ").strip()
+    import_parser.add_argument("path")
 
-        if choice == "1":
-            tracker.show_all()
+    # Add command
+    add_parser = subparsers.add_parser(
+        "add",
+        help="Add a new expense"
+    )
 
-        elif choice == "2":
-            print(f"\nTotal Expenses: ₹{tracker.total_spent():.2f}")
+    # Summary command
+    summary_parser = subparsers.add_parser(
+        "summary",
+        help="Show category-wise expense summary"
+    )
 
-        elif choice == "3":
-            totals = tracker.totals_by_category()
+    summary_parser.add_argument(
+        "--month",
+        help="Filter expenses by month (YYYY-MM)"
+    )
 
-            print("\nCategory-wise Expenses")
-            print("-" * 35)
+    # List command
+    subparsers.add_parser(
+        "list",
+        help="Show all expenses"
+    )
 
-            for category, amount in totals.items():
-                print(f"{category:<20} ₹{amount:.2f}")
+    args = parser.parse_args()
 
-        elif choice == "4":
-            biggest = tracker.biggest_expense()
+    tracker = ExpenseTracker()
 
-            if biggest:
-                print("\nBiggest Expense:")
-                print(biggest)
-            else:
-                print("No expenses found.")
+    try:
 
-        elif choice == "5":
+        if args.command == "import":
+
+            imported, duplicates, skipped = (
+                tracker.import_expenses(args.path)
+            )
+
+            print("\nCSV Import Completed")
+            print(f"New expenses imported: {imported}")
+            print(f"Duplicates skipped: {duplicates}")
+            print(f"Invalid rows skipped: {skipped}")
+
+        elif args.command == "add":
+
             print("\nEnter Expense Details")
 
             date = input("Date (YYYY-MM-DD): ")
@@ -54,42 +72,31 @@ def main():
             description = input("Description: ")
             amount = input("Amount: ")
 
-            try:
-                amount = float(amount)
+            added = tracker.add_expense(
+                date, category, description, amount
+            )
 
-                tracker.add_expense(
-                    date,
-                    category,
-                    description,
-                    amount
-                )
-
-            except ValueError:
-                print("Invalid amount. Please enter a number.")
-
-        elif choice == "6":
-            keyword = input("Enter description keyword: ")
-
-            results = tracker.search_expenses(keyword)
-
-            if results:
-                print("\nSearch Results")
-                print("-" * 75)
-
-                for expense in results:
-                    print(expense)
+            if added:
+                print("Expense added successfully.")
             else:
-                print("No matching expenses found.")
+                print("This expense already exists.")
 
-        elif choice == "7":
-            tracker.export_report()
+        elif args.command == "summary":
 
-        elif choice == "8":
-            print("Thank you for using Expense Tracker!")
-            break
+            tracker.show_summary(args.month)
 
-        else:
-            print("Invalid choice. Please try again.")
+        elif args.command == "list":
+
+            tracker.show_all()
+
+    except FileNotFoundError:
+        print("Error: CSV file not found. Check the file path.")
+
+    except ValueError as error:
+        print(f"Error: {error}")
+
+    except (sqlite3.Error, OSError) as error:
+        print(f"Database or file error: {error}")
 
 
 if __name__ == "__main__":

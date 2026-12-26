@@ -1,40 +1,43 @@
 # PyAnalytics – Local Automation & Data Processing Hub
 
-PyAnalytics is a Python-based expense tracking and data processing project. It helps users manage expenses, analyze spending patterns, search records, and export category-wise reports.
+A Python-based expense tracking and data processing project built step by step.
 
-## Project Overview
-
-The project is being developed step by step to practice Python programming, file handling, data processing, Object-Oriented Programming (OOP), and automation.
-
-## Features
-
-### Week 1 – Basic Expense Tracker
+## Week 1 – Basic Expense Tracker
+- Read expense records from CSV.
 - Display all expenses.
 - Calculate total expenses.
 - Calculate category-wise expenses.
 - Find the biggest expense.
-- Store expense records in a CSV file.
 
-### Week 2 – Advanced Expense Tracker
-- Object-Oriented Programming using Python classes.
-- Modular code structure.
-- Load expenses from CSV files.
+## Week 2 – Modular & Object-Oriented Programming
+- Organized code into separate Python modules.
+- Implemented Expense and ExpenseTracker classes.
+- Added new expenses.
+- Search expenses.
 - Validate expense records.
-- Skip invalid CSV rows.
-- Add new expenses.
-- Search expenses by description.
-- Export category-wise expense reports to JSON.
+- Export category-wise reports to JSON.
+
+## Week 3 – SQLite Database & Command-Line Interface
+- Integrated SQLite database.
+- Automatically create the expenses table.
+- Import expense records from CSV.
+- Skip invalid CSV records.
+- Prevent duplicate expenses.
+- Add new expenses through the command line.
+- Display all database records.
+- Generate category-wise expense summaries.
+- Filter summaries by month.
+- Use argparse for command-line commands.
 
 ## Project Structure
 
 ```text
 PyAnalytics/
-│
 ├── data/
 │   └── expenses.csv
-│
 ├── main.py
 ├── tracker.py
+├── db.py
 ├── storage.py
 ├── report.json
 ├── .gitignore
@@ -42,63 +45,64 @@ PyAnalytics/
 ```
 
 ## Technologies Used
-
 - Python
+- SQLite
 - CSV
 - JSON
-- Object-Oriented Programming (OOP)
-- Git and GitHub
-- VS Code
+- Object-Oriented Programming
+- argparse
+- Git & GitHub
 
 ## How to Run
 
-### 1. Clone the Repository
+Import CSV data:
 
 ```bash
-git clone https://github.com/ashishku11/PyAnalytics.git
+python main.py import data/expenses.csv
 ```
 
-### 2. Open the Project Folder
+Add a new expense:
 
 ```bash
-cd PyAnalytics
+python main.py add
 ```
 
-### 3. Run the Application
+Display all expenses:
 
 ```bash
-python main.py
+python main.py list
 ```
 
-## Application Menu
+Show category-wise summary:
 
-1. Show all expenses
-2. Total expenses
-3. Totals by category
-4. Biggest expense
-5. Add expense
-6. Search expense
-7. Export report
-8. Quit
+```bash
+python main.py summary
+```
 
-## Learning Progress
+Show monthly summary:
 
-| Week | Topics | Status |
-|---|---|---|
-| Week 1 | Python basics, CSV, expense calculations | Completed |
-| Week 2 | OOP, modules, validation, JSON | Completed |
-| Week 3 | Upcoming tasks | Pending |
+```bash
+python main.py summary --month 2026-12
+```
 
-## Future Improvements
+View available commands:
 
-- Advanced data analysis
-- Data visualization
-- Better error handling
-- Database integration
-- Automation features
+```bash
+python main.py --help
+```
 
-## Author
+## Week 3 Progress
 
-Ashish Kumar
+- [x] SQLite database integration
+- [x] CSV import
+- [x] Duplicate prevention
+- [x] Invalid row handling
+- [x] List all expenses
+- [x] Category-wise summary
+- [x] Monthly summary
+- [x] Add expense
+- [x] Command-line interface
 
-**GitHub Repository:** [PyAnalytics](https://github.com/ashishku11/PyAnalytics)
+## Project Status
+
+Week 1, Week 2 and Week 3 completed.
