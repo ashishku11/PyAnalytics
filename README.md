@@ -1,108 +1,110 @@
+
 # PyAnalytics – Local Automation & Data Processing Hub
 
-A Python-based expense tracking and data processing project built step by step.
+PyAnalytics is a Python-based expense tracking and data processing project. It uses SQLite for data storage and Flask to provide a simple web dashboard.
 
-## Week 1 – Basic Expense Tracker
-- Read expense records from CSV.
-- Display all expenses.
-- Calculate total expenses.
-- Calculate category-wise expenses.
-- Find the biggest expense.
+## Features
 
-## Week 2 – Modular & Object-Oriented Programming
-- Organized code into separate Python modules.
-- Implemented Expense and ExpenseTracker classes.
-- Added new expenses.
-- Search expenses.
-- Validate expense records.
-- Export category-wise reports to JSON.
+### Expense Management
+- Add new expenses through a web form.
+- Store expenses in an SQLite database.
+- Prevent duplicate expense entries.
+- Validate expense details and amounts.
 
-## Week 3 – SQLite Database & Command-Line Interface
-- Integrated SQLite database.
-- Automatically create the expenses table.
-- Import expense records from CSV.
-- Skip invalid CSV records.
-- Prevent duplicate expenses.
-- Add new expenses through the command line.
-- Display all database records.
-- Generate category-wise expense summaries.
-- Filter summaries by month.
-- Use argparse for command-line commands.
+### Dashboard
+- View total expenses.
+- View category-wise expense summaries.
+- Browse all expense records.
+- Filter expenses by month.
+
+### Automated Testing
+- Test expense creation.
+- Test duplicate prevention.
+- Test category-wise totals.
+- Test monthly filtering.
+- Test invalid amount validation.
+
+## Technologies Used
+
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- Pytest
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-PyAnalytics/
+PyAnalatics/
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── expenses.html
+│   └── add_expense.html
+│
+├── tests/
+│   └── test_db.py
+│
 ├── data/
 │   └── expenses.csv
+│
+├── app.py
+├── db.py
 ├── main.py
 ├── tracker.py
-├── db.py
 ├── storage.py
-├── report.json
-├── .gitignore
-└── README.md
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-## Technologies Used
-- Python
-- SQLite
-- CSV
-- JSON
-- Object-Oriented Programming
-- argparse
-- Git & GitHub
+## Installation
 
-## How to Run
-
-Import CSV data:
+Clone the repository:
 
 ```bash
-python main.py import data/expenses.csv
+git clone https://github.com/ashishku11/PyAnalytics.git
 ```
 
-Add a new expense:
+Move into the project directory:
 
 ```bash
-python main.py add
+cd PyAnalytics
 ```
 
-Display all expenses:
+Install dependencies:
 
 ```bash
-python main.py list
+python -m pip install -r requirements.txt
 ```
 
-Show category-wise summary:
+## Run the Application
+
+Start the Flask server:
 
 ```bash
-python main.py summary
+python -m flask --app app run
 ```
 
-Show monthly summary:
+Open this URL in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Run Automated Tests
+
+Execute:
 
 ```bash
-python main.py summary --month 2026-12
+python -m pytest -v
 ```
 
-View available commands:
+## Project Learning Goals
 
-```bash
-python main.py --help
-```
+This project demonstrates practical use of Python, database integration, web development, data processing, and automated testing.
 
-## Week 3 Progress
-
-- [x] SQLite database integration
-- [x] CSV import
-- [x] Duplicate prevention
-- [x] Invalid row handling
-- [x] List all expenses
-- [x] Category-wise summary
-- [x] Monthly summary
-- [x] Add expense
-- [x] Command-line interface
-
-## Project Status
-
-Week 1, Week 2 and Week 3 completed.
+It is developed step by step as a hands-on learning project.

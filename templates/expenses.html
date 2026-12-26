@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Expenses</h2>
+
+<h3>Filter Expenses by Month</h3>
+
+<form method="GET" action="{{ url_for('expenses') }}">
+    <label>Select Month:</label>
+    <input
+        type="month"
+        name="month"
+        value="{{ selected_month }}"
+    >
+
+    <button type="submit">Filter</button>
+
+    <a href="{{ url_for('expenses') }}">Clear Filter</a>
+</form>
+
+{% if expenses %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense["id"] }}</td>
+            <td>{{ expense["date"] }}</td>
+            <td>{{ expense["category"] }}</td>
+            <td>{{ expense["description"] }}</td>
+            <td>₹{{ "%.2f"|format(expense["amount"]) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No expenses found.</p>
+
+{% endif %}
+
+{% endblock %}
